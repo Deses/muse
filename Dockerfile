@@ -47,8 +47,8 @@ COPY package.json .
 COPY yarn.lock .
 
 RUN yarn install --prod
-# glob/minimatch/rimraf are only used by @discordjs/opus's install-time tooling (node-pre-gyp), never at runtime
-RUN rm -rf node_modules/minimatch node_modules/glob node_modules/rimraf \
+# glob/minimatch/rimraf/tar are only used by @discordjs/opus's install-time tooling (node-pre-gyp), never at runtime
+RUN rm -rf node_modules/minimatch node_modules/glob node_modules/rimraf node_modules/tar \
     && cp -R node_modules /usr/app/prod_node_modules
 
 RUN yarn install
